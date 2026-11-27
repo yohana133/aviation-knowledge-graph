@@ -1,0 +1,162 @@
+@prefix : <http://semanticweb.org/aviation/> .
+@prefix dbo: <http://dbpedia.org/ontology/> .
+@prefix dbr: <http://dbpedia.org/resource/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://semanticweb.org/aviation/> .
+
+<http://semanticweb.org/aviation> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://semanticweb.org/aviation/containsCountry
+:containsCountry rdf:type owl:ObjectProperty ;
+                 owl:inverseOf :isInContinent ;
+                 rdfs:domain :Continent ;
+                 rdfs:range :Country ;
+                 rdfs:label "contains country"@en .
+
+
+###  http://semanticweb.org/aviation/hasAircraftModel
+:hasAircraftModel rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Route ;
+                  rdfs:range :AircraftModel .
+
+
+###  http://semanticweb.org/aviation/hasBaseAirport
+:hasBaseAirport rdf:type owl:ObjectProperty ,
+                         owl:FunctionalProperty ;
+                rdfs:domain :Airline ;
+                rdfs:range :Airport .
+
+
+###  http://semanticweb.org/aviation/hasDestinationAirport
+:hasDestinationAirport rdf:type owl:ObjectProperty ,
+                                owl:FunctionalProperty ;
+                       rdfs:domain :Route ;
+                       rdfs:range :Airport .
+
+
+###  http://semanticweb.org/aviation/hasEngine
+:hasEngine rdf:type owl:ObjectProperty ;
+           rdfs:domain :AircraftModel .
+
+
+###  http://semanticweb.org/aviation/isInContinent
+:isInContinent rdf:type owl:ObjectProperty ;
+               rdfs:domain :Country ;
+               rdfs:range :Continent .
+
+
+###  http://semanticweb.org/aviation/isManufacteredBy
+:isManufacteredBy rdf:type owl:ObjectProperty ;
+                  rdfs:domain :Engine ;
+                  rdfs:range :Manufacturer .
+
+
+###  http://semanticweb.org/aviation/locatedIn
+:locatedIn rdf:type owl:ObjectProperty ,
+                    owl:TransitiveProperty ;
+           rdfs:domain :Airport ;
+           rdfs:range :Country .
+
+
+###  http://semanticweb.org/aviation/usesAirline
+:usesAirline rdf:type owl:ObjectProperty ;
+             rdfs:domain :Route ;
+             rdfs:range :Airline .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://semanticweb.org/aviation/hasDafifCode
+:hasDafifCode rdf:type owl:DatatypeProperty ;
+              rdfs:domain :AircraftModel ;
+              rdfs:range xsd:string .
+
+
+###  http://semanticweb.org/aviation/hasIsoCode
+:hasIsoCode rdf:type owl:DatatypeProperty ;
+            rdfs:domain :AircraftModel ;
+            rdfs:range xsd:string .
+
+
+###  http://semanticweb.org/aviation/isInCity
+:isInCity rdf:type owl:DatatypeProperty ;
+          rdfs:domain :Airport ;
+          rdfs:range xsd:string .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://dbpedia.org/ontology/Aircraft
+dbo:Aircraft rdf:type owl:Class ;
+             owl:equivalentClass :AircraftModel .
+
+
+###  http://dbpedia.org/ontology/Airline
+dbo:Airline rdf:type owl:Class ;
+            owl:equivalentClass :Airline .
+
+
+###  http://semanticweb.org/aviation/AircraftComponent
+:AircraftComponent rdf:type owl:Class .
+
+
+###  http://semanticweb.org/aviation/AircraftModel
+:AircraftModel rdf:type owl:Class ;
+               rdfs:subClassOf :Plane .
+
+
+###  http://semanticweb.org/aviation/Airline
+:Airline rdf:type owl:Class ;
+         owl:equivalentClass [ rdf:type owl:Restriction ;
+                               owl:onProperty :hasBaseAirport ;
+                               owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                               owl:onClass :Airport
+                             ] .
+
+
+###  http://semanticweb.org/aviation/Airport
+:Airport rdf:type owl:Class .
+
+
+###  http://semanticweb.org/aviation/Continent
+:Continent rdf:type owl:Class .
+
+
+###  http://semanticweb.org/aviation/Country
+:Country rdf:type owl:Class .
+
+
+###  http://semanticweb.org/aviation/Engine
+:Engine rdf:type owl:Class ;
+        rdfs:subClassOf :AircraftComponent .
+
+
+###  http://semanticweb.org/aviation/Manufacturer
+:Manufacturer rdf:type owl:Class .
+
+
+###  http://semanticweb.org/aviation/Plane
+:Plane rdf:type owl:Class .
+
+
+###  http://semanticweb.org/aviation/Route
+:Route rdf:type owl:Class ;
+       owl:equivalentClass [ rdf:type owl:Restriction ;
+                             owl:onProperty :hasDestinationAirport ;
+                             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                             owl:onClass :Airport
+                           ] .
+
+
